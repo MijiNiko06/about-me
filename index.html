@@ -69,6 +69,22 @@
         animation: none;
       }
     }
+
+    /* Subtle dark scrollbar for horizontal works shelf */
+    .works-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .works-scroll::-webkit-scrollbar-track {
+      background: #090a0f;
+      border-radius: 9999px;
+    }
+    .works-scroll::-webkit-scrollbar-thumb {
+      background: #1f2233;
+      border-radius: 9999px;
+    }
+    .works-scroll::-webkit-scrollbar-thumb:hover {
+      background: #2dd4bf66;
+    }
   </style>
 </head>
 
@@ -172,14 +188,28 @@
 
     <!-- Latest Syncing Works Section (populated from works.js + /api/tmdb) -->
     <section class="animate-fade-up delay-2 flex flex-col gap-3.5">
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2">
           <h2 class="text-xs font-mono uppercase tracking-widest text-zinc-500 font-medium">Latest Syncing Works</h2>
         </div>
-        <span id="sync-works-count" class="text-[11px] font-mono text-zinc-600"></span>
+        <div class="flex items-center gap-2.5">
+          <span id="sync-works-count" class="text-[11px] font-mono text-zinc-600"></span>
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="scrollSyncWorks(-1)" aria-label="Scroll works left" class="w-7 h-7 rounded-lg bg-surface border border-cardborder text-zinc-400 hover:text-white hover:border-zinc-700 flex items-center justify-center transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+              </svg>
+            </button>
+            <button type="button" onclick="scrollSyncWorks(1)" aria-label="Scroll works right" class="w-7 h-7 rounded-lg bg-surface border border-cardborder text-zinc-400 hover:text-white hover:border-zinc-700 flex items-center justify-center transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
       </div>
 
-      <div id="sync-works-list" class="flex flex-col gap-4">
+      <div id="sync-works-list" class="works-scroll flex flex-row gap-4 overflow-x-auto pb-2.5 snap-x snap-mandatory scroll-smooth">
         <!-- Populated dynamically by works.js -->
       </div>
     </section>
@@ -388,6 +418,12 @@
       return wrap;
     }
 
+    function scrollSyncWorks(direction) {
+      const container = document.getElementById('sync-works-list');
+      if (!container) return;
+      container.scrollBy({ left: direction * 280, behavior: 'smooth' });
+    }
+
     function renderSyncWorks() {
       const container = document.getElementById('sync-works-list');
       const countEl = document.getElementById('sync-works-count');
@@ -398,7 +434,7 @@
       if (works.length === 0) {
         if (countEl) countEl.textContent = '0 works';
         const empty = document.createElement('div');
-        empty.className = 'p-6 rounded-2xl bg-card/90 border border-cardborder text-xs font-mono text-zinc-500 text-center';
+        empty.className = 'w-full p-6 rounded-2xl bg-card/90 border border-cardborder text-xs font-mono text-zinc-500 text-center';
         empty.textContent = 'No syncing works listed yet. Add entries in works.js.';
         container.appendChild(empty);
         return;
@@ -410,67 +446,72 @@
 
       works.forEach((item) => {
         const card = document.createElement('article');
-        card.className = 'p-5 rounded-2xl bg-card/90 border border-cardborder hover:border-zinc-700/70 shadow-xl flex flex-col sm:flex-row gap-4 sm:gap-5 transition-colors';
+        card.className = 'w-[260px] sm:w-[272px] shrink-0 snap-start p-4 rounded-2xl bg-card/90 border border-cardborder hover:border-zinc-700/70 shadow-xl flex flex-col justify-between gap-3.5 transition-colors';
 
-        // Poster box
+        // Top row: Poster + Title/Year/Badge
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-start gap-3.5';
+
         const posterBox = document.createElement('div');
-        posterBox.className = 'w-20 sm:w-24 aspect-[2/3] rounded-xl overflow-hidden bg-subcard border border-subborder shrink-0 flex items-center justify-center relative self-start';
+        posterBox.className = 'w-16 aspect-[2/3] rounded-xl overflow-hidden bg-subcard border border-subborder shrink-0 flex items-center justify-center relative';
         posterBox.innerHTML = `
-          <svg class="w-6 h-6 text-zinc-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-5 h-5 text-zinc-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"></path>
           </svg>
         `;
 
-        // Details column
-        const details = document.createElement('div');
-        details.className = 'flex-1 flex flex-col justify-between gap-3 min-w-0';
-
-        // Header row
         const header = document.createElement('div');
-        header.className = 'flex flex-col gap-1.5';
-
-        const titleRow = document.createElement('div');
-        titleRow.className = 'flex flex-wrap items-center gap-2';
+        header.className = 'flex-1 min-w-0 flex flex-col gap-1.5';
 
         const titleEl = document.createElement('h3');
-        titleEl.className = 'text-base sm:text-lg font-bold text-white tracking-tight';
+        titleEl.className = 'text-sm sm:text-base font-bold text-white tracking-tight leading-snug line-clamp-2';
         titleEl.textContent = item.title || `TMDB #${item.tmdbId}`;
 
+        const metaRow = document.createElement('div');
+        metaRow.className = 'flex flex-wrap items-center gap-1.5';
+
         const yearEl = document.createElement('span');
-        yearEl.className = 'text-xs font-mono text-zinc-500';
+        yearEl.className = 'text-[11px] font-mono text-zinc-500';
 
         const typeBadge = document.createElement('span');
-        typeBadge.className = 'px-2 py-0.5 rounded-md bg-subcard border border-subborder text-[10px] font-mono uppercase tracking-wider text-zinc-400';
-        typeBadge.textContent = item.mediaType === 'tv' ? 'TV Series' : 'Movie';
+        typeBadge.className = 'px-1.5 py-0.5 rounded bg-subcard border border-subborder text-[10px] font-mono uppercase tracking-wider text-zinc-400';
+        typeBadge.textContent = item.mediaType === 'tv' ? 'TV' : 'Movie';
 
         const tmdbLink = document.createElement('a');
         tmdbLink.href = `https://www.themoviedb.org/${item.mediaType === 'tv' ? 'tv' : 'movie'}/${item.tmdbId}`;
         tmdbLink.target = '_blank';
         tmdbLink.rel = 'noopener noreferrer';
-        tmdbLink.className = 'ml-auto text-[11px] font-mono text-zinc-500 hover:text-cyanaccent transition-colors';
+        tmdbLink.className = 'text-[11px] font-mono text-zinc-500 hover:text-cyanaccent transition-colors ml-auto';
         tmdbLink.textContent = 'TMDB ↗';
 
-        titleRow.append(titleEl, yearEl, typeBadge, tmdbLink);
-        header.appendChild(titleRow);
+        metaRow.append(yearEl, typeBadge, tmdbLink);
+        header.append(titleEl, metaRow);
+        topRow.append(posterBox, header);
 
+        // Overview / Note
         const overviewEl = document.createElement('p');
-        overviewEl.className = 'text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-2';
+        overviewEl.className = 'text-xs text-zinc-400 leading-relaxed line-clamp-2';
         if (item.note) {
           overviewEl.textContent = item.note;
         }
-        header.appendChild(overviewEl);
 
-        // Metadata grid
+        // Metadata stack
         const metaGrid = document.createElement('div');
-        metaGrid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-2';
+        metaGrid.className = 'flex flex-col gap-2';
+
+        const sourcesRow = document.createElement('div');
+        sourcesRow.className = 'grid grid-cols-2 gap-2';
+        sourcesRow.append(
+          createMetaCell('Dub Source', item.dubSource),
+          createMetaCell('Target', item.targetSource)
+        );
+
         metaGrid.append(
-          createMetaCell('Dubbing Source', item.dubSource),
-          createMetaCell('Target Source', item.targetSource),
+          sourcesRow,
           createMetaCell('Date of Sync', formatSyncDate(item.syncDate), true)
         );
 
-        details.append(header, metaGrid);
-        card.append(posterBox, details);
+        card.append(topRow, overviewEl, metaGrid);
         container.appendChild(card);
 
         // Fetch TMDB details via Cloudflare Pages Function (/api/tmdb)
