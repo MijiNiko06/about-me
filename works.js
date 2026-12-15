@@ -15,21 +15,30 @@
 
 window.SYNC_WORKS = [
   {
-    tmdbId: 129,
+    tmdbId: 428078,
     mediaType: "movie", // "movie" or "tv"
-    title: "Spirited Away", // Fallback title if TMDB is unavailable
-    dubSource: "Astro Ceria / TV3",
-    targetSource: "Blu-ray 1080p (Uncensored)",
-    syncDate: "2026-12-10", // YYYY-MM-DD
-    note: "Example entry — replace with your latest sync"
+    title: "Mortal Engines", // Fallback title if TMDB is unavailable
+    dubSource: "HBO",
+    targetSource: "AMZN WEB-DL",
+    syncDate: "2026-12-13", // YYYY-MM-DD
+    note: "Audio sourced from ExpectHD."
   },
   {
-    tmdbId: 4935,
+    tmdbId: 257211,
     mediaType: "movie",
-    title: "Howl's Moving Castle",
-    dubSource: "TV Broadcast Malay Dub",
-    targetSource: "BDMV Remux",
-    syncDate: "2026-11-28",
-    note: "Example entry — replace with your latest sync"
+    title: "The Intern",
+    dubSource: "HBO",
+    targetSource: "NF WEB-DL",
+    syncDate: "2026-11-13",
+    note: "Audio sourced from ExpectHD."
+  },
+  {
+    tmdbId: 591,
+    mediaType: "movie", // "movie" or "tv"
+    title: "The Da Vinci Code", // Fallback title if TMDB is unavailable
+    dubSource: "HBO",
+    targetSource: "AMZN WEB-DL",
+    syncDate: "2026-12-13", // YYYY-MM-DD
+    note: "Audio sourced from Mord."
   }
 ];
