@@ -40,5 +40,32 @@ window.SYNC_WORKS = [
     targetSource: "AMZN WEB-DL",
     syncDate: "2026-12-13", // YYYY-MM-DD
     note: "Audio sourced from Mord."
+  },
+  {
+    tmdbId: 1594914,
+    mediaType: "movie", // "movie" or "tv"
+    title: "Lucky Strike", // Fallback title if TMDB is unavailable
+    dubSource: "HBO Max",
+    targetSource: "AMZN WEB-DL",
+    syncDate: "2026-12-12", // YYYY-MM-DD
+    note: ""
+  },
+  {
+    tmdbId: 1493,
+    mediaType: "movie", // "movie" or "tv"
+    title: "Miss Congeniality", // Fallback title if TMDB is unavailable
+    dubSource: "HBO",
+    targetSource: "AMZN WEB-DL",
+    syncDate: "2026-12-12", // YYYY-MM-DD
+    note: "Audio sourced from Mord."
+  },
+  {
+    tmdbId: 39451,
+    mediaType: "movie", // "movie" or "tv"
+    title: "Little Fockers", // Fallback title if TMDB is unavailable
+    dubSource: "HBO",
+    targetSource: "AMZN WEB-DL",
+    syncDate: "2026-12-12", // YYYY-MM-DD
+    note: "Audio sourced from Mord."
   }
 ];
