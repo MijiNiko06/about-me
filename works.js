@@ -29,7 +29,7 @@ window.SYNC_WORKS = [
     title: "The Intern",
     dubSource: "HBO",
     targetSource: "NF WEB-DL",
-    syncDate: "2026-11-13",
+    syncDate: "2026-12-13",
     note: "Audio sourced from ExpectHD."
   },
   {
