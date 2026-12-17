@@ -15,6 +15,15 @@
 
 window.SYNC_WORKS = [
   {
+    tmdbId: 56292,
+    mediaType: "movie", // "movie" or "tv"
+    title: "Mission Impossible Ghost Protocol", // Fallback title if TMDB is unavailable
+    dubSource: "HBO",
+    targetSource: "AMZN WEB-DL",
+    syncDate: "2026-12-17", // YYYY-MM-DD
+    note: "Audio sourced from alif."
+  },
+  {
     tmdbId: 428078,
     mediaType: "movie", // "movie" or "tv"
     title: "Mortal Engines", // Fallback title if TMDB is unavailable
@@ -67,14 +76,5 @@ window.SYNC_WORKS = [
     targetSource: "AMZN WEB-DL",
     syncDate: "2026-12-12", // YYYY-MM-DD
     note: "Audio sourced from Mord."
-  },
-  {
-    tmdbId: 56292,
-    mediaType: "movie", // "movie" or "tv"
-    title: "Mission Impossible Ghost Protocol", // Fallback title if TMDB is unavailable
-    dubSource: "HBO",
-    targetSource: "AMZN WEB-DL",
-    syncDate: "2026-12-17", // YYYY-MM-DD
-    note: "Audio sourced from alif."
   }
 ];
