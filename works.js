@@ -15,6 +15,15 @@
 
 window.SYNC_WORKS = [
   {
+    tmdbId: 353081,
+    mediaType: "movie", // "movie" or "tv"
+    title: "Mission Impossible Fallout", // Fallback title if TMDB is unavailable
+    dubSource: "HBO",
+    targetSource: "AMZN WEB-DL",
+    syncDate: "2026-12-18", // YYYY-MM-DD
+    note: "Audio sourced from Mord."
+  },
+  {
     tmdbId: 177677,
     mediaType: "movie", // "movie" or "tv"
     title: "Mission Impossible Rogue Nation", // Fallback title if TMDB is unavailable
