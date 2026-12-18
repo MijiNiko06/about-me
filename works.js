@@ -15,6 +15,15 @@
 
 window.SYNC_WORKS = [
   {
+    tmdbId: 177677,
+    mediaType: "movie", // "movie" or "tv"
+    title: "Mission Impossible Rogue Nation", // Fallback title if TMDB is unavailable
+    dubSource: "HBO",
+    targetSource: "AMZN WEB-DL",
+    syncDate: "2026-12-18", // YYYY-MM-DD
+    note: "Audio sourced from alif."
+  },
+  {
     tmdbId: 56292,
     mediaType: "movie", // "movie" or "tv"
     title: "Mission Impossible Ghost Protocol", // Fallback title if TMDB is unavailable
