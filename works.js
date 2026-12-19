@@ -15,6 +15,15 @@
 
 window.SYNC_WORKS = [
   {
+    tmdbId: 2310,
+    mediaType: "movie", // "movie" or "tv"
+    title: "Beowulf", // Fallback title if TMDB is unavailable
+    dubSource: "HBO",
+    targetSource: "AMZN WEB-DL",
+    syncDate: "2026-12-19", // YYYY-MM-DD
+    note: "Audio sourced from ExpectHD."
+  },
+  {
     tmdbId: 353081,
     mediaType: "movie", // "movie" or "tv"
     title: "Mission Impossible Fallout", // Fallback title if TMDB is unavailable
