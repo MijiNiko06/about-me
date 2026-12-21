@@ -18,7 +18,7 @@ window.SYNC_WORKS = [
     tmdbId: 22620,
     mediaType: "movie", // "movie" or "tv"
     title: "Scooby-Doo! The Mystery Begins", // Fallback title if TMDB is unavailable
-    dubSource: "HBO",
+    dubSource: "Cartoon Network",
     targetSource: "AMZN WEB-DL",
     syncDate: "2026-12-22", // YYYY-MM-DD
     note: "Audio sourced from own recording."
