@@ -15,6 +15,15 @@
 
 window.SYNC_WORKS = [
   {
+    tmdbId: 1858,
+    mediaType: "movie", // "movie" or "tv"
+    title: "Transformers", // Fallback title if TMDB is unavailable
+    dubSource: "HBO",
+    targetSource: "AMZN WEB-DL",
+    syncDate: "2026-12-23", // YYYY-MM-DD
+    note: "Audio sourced from alif."
+  },
+  {
     tmdbId: 22620,
     mediaType: "movie", // "movie" or "tv"
     title: "Scooby-Doo! The Mystery Begins", // Fallback title if TMDB is unavailable
