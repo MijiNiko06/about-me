@@ -15,6 +15,15 @@
 
 window.SYNC_WORKS = [
   {
+    tmdbId: 1734,
+    mediaType: "movie", // "movie" or "tv"
+    title: "The Mummy Returns", // Fallback title if TMDB is unavailable
+    dubSource: "HBO - SDTV",
+    targetSource: "NF WEB-DL",
+    syncDate: "2026-12-23", // YYYY-MM-DD
+    note: "Audio sourced from Snow@Mi Chan."
+  },
+  {
     tmdbId: 1858,
     mediaType: "movie", // "movie" or "tv"
     title: "Transformers", // Fallback title if TMDB is unavailable
