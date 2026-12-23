@@ -15,6 +15,15 @@
 
 window.SYNC_WORKS = [
   {
+    tmdbId: 214756,
+    mediaType: "movie", // "movie" or "tv"
+    title: "Ted 2", // Fallback title if TMDB is unavailable
+    dubSource: "HBO",
+    targetSource: "NF WEB-DL",
+    syncDate: "2026-12-23", // YYYY-MM-DD
+    note: "Audio sourced from Mord."
+  },
+  {
     tmdbId: 1734,
     mediaType: "movie", // "movie" or "tv"
     title: "The Mummy Returns", // Fallback title if TMDB is unavailable
